@@ -3,156 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAPE3D</title>
+<title>CAPE3D: every guest in the show</title>
 <meta name="description" content="CAPE3D is an AI system that makes theme park visitors part of the show, building a stylized 3D copy of each guest's face in about 3.3 seconds, even in near-total darkness. Live at E-DA Theme Park, Taiwan, since August 2025.">
+<link rel="canonical" href="https://iii-cape3d.github.io/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iii-cape3d.github.io/">
 <meta property="og:title" content="CAPE3D: every guest in the show">
-<meta property="og:image" content="img/ghost-room.jpg">
+<meta property="og:description" content="An AI system that makes theme park visitors part of the show, even in near-total darkness.">
+<meta property="og:image" content="https://iii-cape3d.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#170c29;--violet:#5a2ca8;--acid:#e2f43a;--blue:#6ec9ff;--paper:#ffffff;--ink:#1a1029;--mute:#5d5370;--soft:#cfc5e6;--line:#e4def0}
+:root{color-scheme:dark;--night:#170c29;--deep:#100720;--violet:#5a2ca8;--acid:#e2f43a;--blue:#6ec9ff;--paper:#ffffff;--ink:#1a1029;--mute:#5d5370;--soft:#cfc5e6;--line:#e4def0;--rule:#ffffff26}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:#fff;font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,16px)}
 .paper{background:var(--paper);color:var(--ink)}
 .violet{background:var(--violet)}
+.deep{background:var(--deep)}
 h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
-h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;margin-bottom:14px}
-h3{font-size:22px;font-weight:800;margin-bottom:8px}
+h1{font-size:clamp(34px,4.8vw,58px);font-weight:800}
+h2{font-size:clamp(30px,4vw,50px);font-weight:800;margin-bottom:16px;max-width:22ch}
+h3{font-size:23px;font-weight:800;margin-bottom:8px}
 p{margin:0 0 12px}
-.lead{font-size:18px;max-width:62ch}
-.paper .lead,.paper .note{color:var(--mute)}
-.note{font-size:14px;color:var(--soft)}
-.mark{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;color:var(--acid)}
+.lead{font-size:19px;max-width:60ch}
+.paper .lead{color:var(--mute)}
+.violet .lead{color:#efe9fb}
+.num{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;color:var(--acid);white-space:nowrap}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.ph{border-radius:14px;width:100%;object-fit:cover}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-nav .mark{font-size:28px;text-decoration:none;margin-right:auto}
-nav a.l{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:10px 0}
-nav a.l:hover{color:#fff}
-@media(max-width:900px){nav{position:static}}
-@media(max-width:640px){nav a.l{display:none}}
+nav{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid #ffffff1a;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:0 24px;padding:10px 0}
+nav .brand{font-family:Anton,Impact,sans-serif;font-size:27px;color:var(--acid);text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:0 22px;list-style:none;margin:0;padding:0}
+nav li a{display:block;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:10px 0;white-space:nowrap}
+nav li a:hover{color:#fff}
+@media(max-width:760px){
+  nav .wrap{flex-direction:column;align-items:stretch;padding-block:8px 0}
+  nav ul{overflow-x:auto;gap:0 20px;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+  nav ul::-webkit-scrollbar{display:none}
+  nav li{flex:none}
+  html{scroll-padding-top:100px}
+}
+
 /* hero */
-.hero{padding-top:clamp(28px,4vw,56px)}
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
-.top h1 .mark{display:block;font-size:clamp(64px,10vw,124px);line-height:.95;margin-bottom:6px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--acid)}
+.hero{padding-top:clamp(28px,4vw,52px)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 56px;align-items:end;margin-bottom:34px}
+.top h1 span{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;color:var(--acid);font-size:clamp(68px,10vw,128px);line-height:.98;margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--acid)}
 .btn.solid{background:var(--acid);color:var(--night)}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn:hover{filter:brightness(1.1)}
 .btn svg{width:18px;height:18px}
-.stage{position:relative;border-radius:18px;overflow:hidden;background:#000}
-.stage>img{width:100%;aspect-ratio:16/8.2;object-fit:cover;object-position:50% 40%}
-.inset{position:absolute;left:18px;top:18px;width:min(34%,330px);border:3px solid var(--acid);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px #0008}
-.inset span{position:absolute;left:0;bottom:0;background:var(--acid);color:var(--night);font-size:13px;font-weight:800;padding:3px 8px}
-.ticket{background:var(--night);border:1px solid #ffffff26;border-top:0;border-radius:0 0 18px 18px;padding:18px 20px 16px;margin-top:-18px;position:relative}
-.ticket .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.ticket b{font-size:15px}
-.ticket .tot{font-family:Anton,Impact,sans-serif;font-size:30px;color:var(--acid);white-space:nowrap}
-.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:3px}
-.bar i{display:block;height:100%}
-.legs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;font-size:14px;color:var(--soft)}
-.legs strong{display:block;color:#fff;font-size:15px;white-space:nowrap}
-.legs em{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.cap{font-size:14px;color:var(--soft);margin-top:10px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid #ffffff2e}
-.figs div{padding:18px 20px 4px 0}
-.figs div+div{padding-left:20px;border-left:1px solid #ffffff2e}
-.figs .n{font-family:Anton,Impact,sans-serif;font-size:clamp(36px,4.4vw,54px);line-height:1;color:var(--acid);white-space:nowrap}
-.figs p{font-size:15px;color:var(--soft);margin-top:8px}
-@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.inset{width:44%;left:10px;top:10px}.stage>img{aspect-ratio:4/3}}
+.morph{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:14px}
+.morph figure{position:relative;border-radius:16px;overflow:hidden;background:#000}
+.morph .clip{position:absolute;inset:0;border-radius:0}
+.morph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.morph .end{grid-column:2;grid-row:1/3;aspect-ratio:16/9}
+.morph .cam img{object-position:50% 78%}
+.morph figcaption{position:absolute;left:0;bottom:0;margin:0;background:var(--night);color:#fff;font-size:15px;font-weight:600;padding:7px 14px 5px;border-radius:0 12px 0 0}
+.morph .end figcaption{background:var(--acid);color:var(--night);font-weight:800;font-size:17px;padding:9px 18px 7px}
+@media(max-width:820px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .morph{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:10px}
+  .morph figure{aspect-ratio:1}
+  .morph .end{grid-column:1/3;grid-row:2;aspect-ratio:16/10}
+  .morph figcaption{font-size:13px;padding:6px 10px 4px}
+  .morph .end figcaption{font-size:15px}
+}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--rule)}
+.figs div{padding:22px 22px 4px 0}
+.figs div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.figs .num{font-size:clamp(38px,4.6vw,58px)}
+.figs p{font-size:16px;color:var(--soft);margin-top:10px}
+@media(max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}}
+
+/* video */
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:36px 72px;align-items:center}
+.player{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;width:100%;max-width:340px;justify-self:center}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff;font:inherit}
+.player button img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.player button:focus-visible{outline-offset:-5px}
+.player .go{position:absolute;left:50%;top:50%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:var(--acid);display:grid;place-items:center}
+.player button:hover .go{filter:brightness(1.1)}
+.player .go svg{width:34px;height:34px;color:var(--night);margin-left:5px}
+.player .len{position:absolute;right:12px;bottom:12px;background:var(--night);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-family:Anton,Impact,sans-serif;font-size:38px;line-height:1;color:var(--acid)}
+.steps p{margin:0;color:#e9e3f6}
+.alt{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.watch{grid-template-columns:minmax(0,1fr)}}
+
 /* problem */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
-.pain{border-top:4px solid var(--ink);padding-top:16px}
-.pain .n{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;color:var(--violet);margin-bottom:10px}
-@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:38px}
+.three>div{border-top:4px solid var(--violet);padding-top:18px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 56px;margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}
+.story h3{font-size:clamp(24px,2.6vw,32px)}
+.story p{font-size:18px;max-width:62ch}
+.story figure{margin-top:20px}
+.story figcaption{color:var(--mute)}
+@media(max-width:820px){.three,.story{grid-template-columns:minmax(0,1fr)}}
+
 /* experiences */
-.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px 44px;align-items:center;padding-block:40px;border-top:1px solid #ffffff24}
-.act:first-of-type{border-top:0}
-.act.flip .txt{order:2}
-.act .tag{display:inline-block;background:var(--acid);color:var(--night);font-weight:800;font-size:14px;border-radius:6px;padding:3px 10px;margin-bottom:12px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 56px;align-items:center;padding-block:52px;border-top:1px solid var(--rule)}
+.act.first{border-top:0;padding-top:34px}
+.act .where{font-weight:600;font-size:16px;color:var(--acid);margin-bottom:6px}
+.act h3{font-size:clamp(27px,3vw,38px);margin-bottom:14px}
 .act p{color:#e9e3f6}
-.pics{display:grid;gap:12px}
-.pics img{border-radius:12px;width:100%;height:100%;object-fit:cover}
-.g1{grid-template-columns:minmax(0,1fr)}
-.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
-.phones{grid-template-columns:repeat(4,minmax(0,1fr))}
-.phones figure{margin:0}
-.phones img{height:auto;aspect-ratio:406/720;border:3px solid #ffffff30;border-radius:16px}
-.phones figcaption{font-size:13px;color:var(--soft);margin-top:6px}
-.bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:12px}
-.bridge div{background:#ffffff0f;border-radius:14px;padding:18px 20px}
-.bridge b{color:var(--acid)}
-@media(max-width:860px){.act{grid-template-columns:minmax(0,1fr)}.act.flip .txt{order:0}.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g2 img:last-child{grid-column:span 2}.bridge{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* day night */
-.dn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
-.dn article{background:var(--night);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.act.flip{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.act.flip .txt{order:2}
+.act.first{align-items:start}
+.room{display:grid;gap:16px}
+.room .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.room .two img,.room .two .clip{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.room .two .clip{aspect-ratio:3/4}
+.clip{position:relative;overflow:hidden;border-radius:14px;background:#000}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.pp{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#170c29cc;display:grid;place-items:center;z-index:2}
+.pp::before{content:"";width:14px;height:16px;background:linear-gradient(90deg,#fff 0 5px,transparent 5px 9px,#fff 9px)}
+.pp.off::before{background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.pp:hover{background:var(--night)}
+.pairs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.swap{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;--x:50%;touch-action:pan-y}
+.swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+.swap .was{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.swap .line{position:absolute;top:0;bottom:0;left:var(--x);width:4px;translate:-2px;background:var(--acid);pointer-events:none}
+.swap .line::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:var(--acid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M19 16l-8 8 8 8M29 16l8 8-8 8' fill='none' stroke='%23170c29' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
+.swap input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.swap:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.swap.wide{aspect-ratio:960/544}
+.swap canvas{position:absolute;inset:0;width:100%;height:100%}
+.swap video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.swap b{position:absolute;bottom:12px;background:var(--night);border-radius:8px;padding:4px 10px;font-size:14px;pointer-events:none}
+.swap .l{left:12px}.swap .r{right:12px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pick button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #ffffff59;background:none;color:#fff;cursor:pointer}
+.pick button:hover{border-color:#fff}
+.pick button[aria-pressed=true]{background:var(--acid);border-color:var(--acid);color:var(--night)}
+.pairs .venue .clip{aspect-ratio:9/16}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.34fr);gap:14px;align-items:start}
+.trio img{width:100%;border-radius:14px}
+.trio .clip{aspect-ratio:406/720}
+.trio figure:nth-child(-n+2) img{aspect-ratio:406/720;object-fit:cover}
+.trio figure:last-child img{aspect-ratio:677/896;object-fit:cover}
+@media(max-width:900px){.act,.act.flip{grid-template-columns:minmax(0,1fr)}.act.flip .txt{order:0}}
+@media(max-width:560px){.pairs{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:1fr 1fr}.trio figure:last-child{grid-column:1/3;order:-1}}
+
+/* parks */
+.dn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:34px}
+.dn article{background:var(--night);border-radius:18px;overflow:hidden}
 .dn .shot{position:relative}
-.dn .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.dn .shot img.mini{position:absolute;right:14px;bottom:14px;width:42%;aspect-ratio:auto;border:3px solid var(--acid);border-radius:10px;box-shadow:0 8px 24px #0007}
-.dn .body{padding:20px 22px 22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips span{border:1px solid var(--acid);color:var(--acid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-@media(max-width:820px){.dn{grid-template-columns:minmax(0,1fr)}}
-/* how it works */
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 92px minmax(0,1fr);align-items:stretch;margin-top:30px}
-.mod{border:2px solid var(--ink);border-radius:16px;padding:18px 18px 14px;background:#fff}
-.mod .k{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;color:var(--violet)}
-.mod ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:#3b3150}
-.mod li{margin-bottom:6px}
-.mod .cloud{margin-top:10px;background:#eef8ff;border-radius:10px;padding:10px 12px;font-size:14px;color:#1d4a66}
-.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13px;font-weight:800;color:var(--violet)}
-.arrow svg{width:72px;height:22px}
-.arrow span{background:var(--acid);color:var(--ink);border-radius:6px;padding:3px 6px;line-height:1.25}
-@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{flex-direction:row;padding:10px 0}.arrow svg{transform:rotate(90deg);width:40px}}
-.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 48px;margin-top:48px;align-items:start}
-.trow{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 5em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.trow .v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.trow .t{height:14px;border-radius:7px;background:var(--violet)}
-.trow.sum{border-bottom:0;font-weight:800}
-.trow.sum .t{background:var(--acid);outline:1px solid #b9c820}
-@media(max-width:820px){.time{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.trow{grid-template-columns:minmax(0,1fr) 4.5em}.trow>div{grid-column:1/-1;grid-row:2}}
-/* table */
-.scroll{overflow-x:auto;margin-top:22px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
-thead th{border-bottom:2px solid var(--ink);font-size:14px}
-tbody th{font-weight:800;white-space:nowrap}
-td.us{background:#f6f9d8;font-weight:600}
-thead th.us{background:var(--acid)}
-td small{display:block;color:var(--mute);font-weight:400}
-@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}}
+.dn .shot .clip{aspect-ratio:16/9;border-radius:0}
+.dn .cap{margin:0;padding:12px 24px 0;font-size:14px;color:#cfc6e2}
+.dn .body{padding:22px 24px 24px}
+.dn .body p{margin:0}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:38px}
+.gains h3{color:var(--acid);font-size:21px}
+.gains p{margin:0}
+@media(max-width:820px){.dn,.gains{grid-template-columns:minmax(0,1fr)}}
+
 /* results */
-.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
-.res>div{border-top:1px solid #ffffff3a;padding-top:16px}
-.big{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,4.6vw,58px);line-height:1;color:var(--acid);white-space:nowrap}
-.sat{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:14px 0 10px;gap:2px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
-.key em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;font-style:normal}
-.news{list-style:none;margin:10px 0 0;padding:0}
-.news a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff24;text-decoration:none;font-weight:600}
-.news a:hover{color:var(--acid)}
-.news small{color:var(--soft);font-weight:400;white-space:nowrap}
-@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
-/* next + contact */
-.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
-.next div{background:#ffffff14;border-radius:14px;padding:18px 20px}
-.contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:44px;padding-top:30px;border-top:1px solid #ffffff40}
-.contact .mail{font-size:clamp(20px,2.6vw,30px);font-weight:800;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 72px;margin-top:34px}
+.sat .num{font-size:clamp(84px,12vw,160px)}
+.sat>p{font-size:20px;max-width:30ch;margin-top:14px}
+.sbar{display:flex;height:26px;gap:3px;margin:24px 0 12px}
+.sbar i{display:block;height:100%}
+.sbar i:first-child{border-radius:7px 0 0 7px}.sbar i:last-child{border-radius:0 7px 7px 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--soft)}
+.key em{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.facts{align-self:end}
+.facts div{padding:20px 0;border-top:1px solid var(--rule)}
+.facts h3{margin-bottom:6px}
+.facts p{margin:0;color:#e9e3f6}
+.press{margin-top:64px}
+.press ul{list-style:none;margin:20px 0 0;padding:0}
+.press a{display:grid;grid-template-columns:200px minmax(0,1fr) 130px;gap:6px 28px;padding:20px 0;border-top:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.press b{font-size:20px}
+.press a:hover b{color:var(--acid)}
+.press small{font-size:15px;color:var(--soft);text-align:right;white-space:nowrap}
+.press .note{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);padding-top:14px;margin:0}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}.press a{grid-template-columns:minmax(0,1fr) auto}.press a span{grid-column:1/3;grid-row:2}}
+
+/* how */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr) 104px minmax(0,1fr);margin-top:36px}
+.mod{border:2px solid var(--ink);border-radius:16px;padding:20px}
+.mod p{margin:0;font-size:16px;color:#3b3150}
+.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:14px;font-weight:800;line-height:1.2;color:var(--violet)}
+.arrow svg{width:64px;height:22px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{flex-direction:row;padding:14px 0}.arrow svg{rotate:90deg;width:34px}}
+.time{margin-top:60px}
+.time .tl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
+.time .num{font-size:44px;color:var(--violet)}
+.bar{display:flex;height:26px;gap:3px;margin:14px 0}
+.bar i{display:block;height:100%}
+.bar i:first-child{border-radius:7px 0 0 7px}.bar i:last-child{border-radius:0 7px 7px 0}
+.legs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:15px;color:var(--mute)}
+.legs em{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.legs strong{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.time .cap{font-size:15px;color:var(--mute);margin-top:16px;max-width:70ch}
+@media(max-width:620px){.legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details{border:2px solid var(--ink);border-radius:14px;margin-top:44px}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:16px 20px}
+summary:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:12px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:4px 20px 20px}
+.spec h4{margin:0 0 8px;font-size:17px}
+.spec ul{margin:0;padding-left:18px;font-size:15px;color:#3b3150}
+.spec li{margin-bottom:6px}
+@media(max-width:820px){.spec{grid-template-columns:minmax(0,1fr)}}
+.cmp{margin-top:72px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:20px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink);font-size:15px}
+tbody th{font-weight:800}
+td.us{background:#f6f9d8;font-weight:800}
+thead th.us{background:var(--acid)}
+td small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+@media(max-width:760px){thead{display:none}tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}th,td{border:0;padding:5px 0}td.us{padding:8px 12px;border-radius:8px}td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}}
+
+/* close */
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.next>div{border-top:1px solid #ffffff59;padding-top:18px}
+.next p{margin:0}
 @media(max-width:820px){.next{grid-template-columns:minmax(0,1fr)}}
-footer{padding:28px max(5vw,16px) 40px;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
-@media(prefers-reduced-motion:no-preference){.bar i,.trow .t,.sat i{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0);transform-origin:left}}}
+.about blockquote{margin:0;max-width:26ch;font-size:clamp(24px,3vw,36px);line-height:1.25;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+.about .who{margin-top:22px;color:var(--soft);max-width:60ch}
+footer{padding:26px max(5vw,16px) 40px;font-size:14px;color:var(--soft);background:var(--deep)}
+footer a{font-size:12px;text-decoration:none}
+footer .wrap{align-items:baseline;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;border-top:1px solid var(--rule);padding-top:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -160,56 +253,86 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="#top">CAPE3D</a>
-    <a class="l" href="#experiences">Experiences</a>
-    <a class="l" href="#day-night">Day &amp; night</a>
-    <a class="l" href="#how">How it works</a>
-    <a class="l" href="#results">Results</a>
-    <a class="l" href="#contact">Contact</a>
+    <a class="brand" href="#top">CAPE3D</a>
+    <ul>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#parks">For parks</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
   </div>
 </nav>
 
+<main>
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="top">
-      <h1><span class="mark">CAPE3D</span>puts every guest in the show</h1>
+      <h1><span>CAPE3D</span>puts every guest in the show</h1>
       <div>
         <p class="lead">CAPE3D is an AI system that makes theme park visitors part of the show. Cameras capture guests waiting in line, even in near-total darkness, and within seconds the system builds a stylized 3D copy of each face, such as a ghoul, portrait or costumed character, and places it in the attraction. Live at E-DA Theme Park, Taiwan, since August 2025.</p>
         <div class="btns">
-          <a class="btn solid" href="https://youtube.com/shorts/ZLmED5ZIXYU" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3.5v13l11-6.5z"/></svg>Watch the video</a>
-          <a class="btn" href="#how">See how it works</a>
+          <a class="btn solid" href="#video"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3.5v13l11-6.5z"/></svg>Watch the video</a>
+          <a class="btn" href="#results">See the results</a>
         </div>
       </div>
     </div>
 
-    <div class="stage">
-      <img src="img/ghost-room.jpg" alt="Guests inside the E-DA haunted house point at a screen showing a ghostly face generated by CAPE3D" width="1090" height="820">
-      <div class="inset"><img src="img/ghost-ir.jpg" alt="Infrared queue camera view with face detection boxes on guests in the dark" width="646" height="310"><span>Queue camera, below 5 lux</span></div>
+    <div class="morph">
+      <figure><img src="img/person.jpg" alt="Reference photo of a person with a shaved head" width="720" height="720"><figcaption>Reference photo</figcaption></figure>
+      <figure class="cam"><img src="img/capture.jpg" alt="The same person's face in a dim, low-quality camera capture" width="393" height="588"><figcaption>Captured by CAPE3D</figcaption></figure>
+      <figure class="end"><div class="clip"><video src="video/hero-ghost.mp4" poster="img/poster-hero.jpg" muted loop playsinline preload="auto" aria-label="Smoke clears to reveal a long-haired ghost with the same face"></video><button type="button" class="pp" aria-label="Pause animation"></button></div><figcaption>Transformed into a ghost</figcaption></figure>
     </div>
-    <div class="ticket" aria-label="Average processing time per stage">
-      <div class="row"><b>From queue camera to haunted-house screen</b><span class="tot">3.331 s</span></div>
-      <div class="bar" id="bar"></div>
-      <div class="legs" id="legs"></div>
-    </div>
-    <p class="cap">Become the Ghost at E-DA Theme Park. Timing is the average of 100 visitor samples measured at the venue.</p>
 
     <div class="figs">
-      <div><div class="n">&lt;5 lux</div><p>Works in near-total darkness, where standard AI cameras fail</p></div>
-      <div><div class="n">3.3 s</div><p>From camera to stylized 3D face, on average</p></div>
-      <div><div class="n">5</div><p>Services on one shared system: three attractions, crowd counting and night patrols</p></div>
-      <div><div class="n">81.4%</div><p>Of surveyed guests satisfied or very satisfied</p></div>
+      <div><div class="num">&lt;5 lux</div><p>Works in near-total darkness, where standard AI cameras struggle</p></div>
+      <div><div class="num">3.3 s</div><p>Average processing time, from capture to display</p></div>
+      <div><div class="num">5 in 1</div><p>Three attractions, crowd counting and night patrols on one shared system</p></div>
+      <div><div class="num">81.4%</div><p>Of surveyed guests satisfied or very satisfied</p></div>
     </div>
   </div>
 </header>
 
+<section class="band deep" id="video">
+  <div class="wrap watch">
+    <div>
+      <h2>See it in 100 seconds</h2>
+      <p class="lead">For guests, waiting in line becomes part of the fun.</p>
+      <ol class="steps">
+        <li><div><h3>Guests line up</h3><p>Cameras capture faces in the queue, in light that can fall below 5 lux.</p></div></li>
+        <li><div><h3>CAPE3D builds a 3D face</h3><p>It restyles the face to suit the attraction. Eyes and mouth stay true to life, so guests know it is really them.</p></div></li>
+        <li><div><h3>They meet themselves inside</h3><p>On a haunted-house screen, in a framed portrait or in a fortune game.</p></div></li>
+      </ol>
+      <p class="alt">Prefer YouTube? <a href="https://youtube.com/shorts/ZLmED5ZIXYU" target="_blank" rel="noopener">Open the video there</a>.</p>
+    </div>
+    <div class="player" id="player">
+      <button type="button" aria-label="Play the CAPE3D video, 1 minute 40 seconds">
+        <img src="img/ghost-room.jpg" alt="" width="602" height="401">
+        <span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2v16l14-8z"/></svg></span>
+        <span class="len">1:40</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <section class="band paper" id="problem">
   <div class="wrap">
     <h2>The best attractions are where ordinary AI breaks</h2>
-    <p class="lead">Theme parks worldwide are struggling to stand out, and many are turning to AI. Existing solutions run into three walls.</p>
+    <p class="lead">Theme parks worldwide are struggling to stand out, and many are turning to AI. Existing solutions hit three limits.</p>
     <div class="three">
-      <div class="pain"><div class="n">Darkness</div><h3>Standard AI fails in the dark</h3><p>Haunted houses and theater shows are the most memorable attractions, and exactly where standard AI fails: light falls below 5 lux, crowds move fast, and guests block one another. Commercial recognition systems are designed for standard lighting of 100 lux or more.</p></div>
-      <div class="pain"><div class="n">Silos</div><h3>One attraction, one system</h3><p>Haunted-house scares, interactive zones, crowd management and overnight security each rely on separate hardware, AI models and maintenance teams. This one-system-per-venue model keeps the cost of new technology high.</p></div>
-      <div class="pain"><div class="n">Drift</div><h3>Errors pile up</h3><p>Typical AI pipelines pass only final results from step to step. Later steps cannot tell a well-seen face from a guessed one, so poor input turns into facial distortion, stretched textures and misalignment.</p></div>
+      <div><h3>Standard AI fails in the dark</h3><p>Haunted houses and theater shows are among the most memorable attractions, and the hardest places for AI. Light falls below 5 lux, crowds move fast, and guests block one another. Commercial recognition systems are designed for 100 lux or more.</p></div>
+      <div><h3>One attraction, one system</h3><p>Haunted-house scares, interactive zones, crowd management and overnight security each rely on separate hardware, AI models and maintenance teams. That keeps the cost of new technology high.</p></div>
+      <div><h3>Errors pile up</h3><p>Typical AI pipelines pass only final results from step to step. Later steps cannot tell a well-seen face from a guessed one, so poor input turns into distorted faces and stretched textures.</p></div>
+    </div>
+    <div class="story">
+      <div><h3>So we built one platform for the whole park</h3>
+      <figure><img class="ph" src="img/queue-cam.jpg" alt="Black-and-white camera view with boxes marked FACE around several people" width="1004" height="468" loading="lazy"><figcaption>Face detection on a venue camera</figcaption></figure></div>
+      <div>
+        <p>Our team set out to build one platform that works in the dark and can be reused across a whole park.</p>
+        <p>We retrained face detection on low-light images from controlled tests and the real venue, added a step that sharpens images only when needed, and tuned how the system scores each camera frame during on-site trials.</p>
+        <p>The result, CAPE3D, launched at E-DA Theme Park in Kaohsiung, Taiwan, on August 1, 2025.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -217,70 +340,116 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <section class="band" id="experiences">
   <div class="wrap">
     <h2>Three attractions, one platform</h2>
-    <p class="lead">For guests, waiting in line becomes part of the fun. Eyes and mouth stay true to life, so guests know it is really them.</p>
 
-    <div class="act">
+    <div class="act first">
       <div class="txt">
-        <span class="tag">Haunted house</span>
+        <p class="where">In the haunted house</p>
         <h3>Become the Ghost</h3>
-        <p>While guests queue for the haunted house in light below 5 lux, cameras enroll each face, follow it from camera to camera and build a 3D model. When a guest passes a trigger point inside, a ghoul rendered from their own likeness appears on the haunted-house screen.</p>
+        <p>While guests queue in the dark, cameras follow each face from camera to camera and build a 3D model. When a guest passes a trigger point inside, a ghoul with their own likeness appears on the screen.</p>
         <p>A traditionally passive scare becomes a personal, immersive one.</p>
       </div>
-      <div class="pics g1">
-        <img src="img/ghost-face.jpg" alt="A ghoul face generated from a guest's likeness" width="1280" height="720" loading="lazy">
+      <div class="room">
+        <figure>
+          <div class="swap wide" data-kind="video">
+            <canvas width="960" height="544" style="background:#000 url(img/poster-swap.jpg) center/cover" role="img" aria-label="A laughing ghost, shown with its original face on the left and a real person's face on the right"></canvas>
+            <video src="video/ghost-swap.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="line"></span><b class="l">Original ghost</b><b class="r">With a real face</b>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original ghost with the swapped face">
+            <button type="button" class="pp" aria-label="Pause animation"></button>
+          </div>
+          <figcaption>Drag the handle to swap the face. Test render from July 2025.</figcaption>
+        </figure>
+        <div class="two">
+          <figure><img src="img/ghost-room.jpg" alt="Three visitors point and recoil at a ghostly face on a large screen in a red and blue lit haunted room" width="602" height="401" loading="lazy"></figure>
+          <figure><div class="clip"><video src="video/ghost-venue.mp4" poster="img/poster-ghost-venue.jpg" muted loop playsinline preload="none" aria-label="Filmed inside the haunted house: smoke on the big screen clears to show a ghost with a visitor face"></video><button type="button" class="pp" aria-label="Pause animation"></button></div><figcaption>Filmed at the venue, April 2026</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <div class="act flip">
       <div class="txt">
-        <span class="tag">Entrance gallery</span>
+        <p class="where">On the way in</p>
         <h3>Living Portrait</h3>
-        <p>As guests enter, the system reconstructs each face as an Atlantis-style 3D model and maps it onto a framed character on the wall. Guests discover themselves in the portrait, turning the wait in line into a moment of surprise.</p>
+        <p>As guests enter, the system rebuilds each face in 3D, in the style of Atlantis, and maps it onto a framed character on the wall. Guests discover themselves in the portrait, turning the wait in line into a moment of surprise.</p>
         <p>If the venue changes its display theme, the style can change with it.</p>
       </div>
-      <div class="pics g2">
-        <img src="img/portrait-frame-a.jpg" alt="Framed portrait in the venue showing a guest as an Atlantis character" width="522" height="696" loading="lazy">
-        <img src="img/portrait-frame-b.jpg" alt="Another framed portrait in the venue with a guest's face on a warrior" width="520" height="693" loading="lazy">
-        <img src="img/portrait-styles.jpg" alt="Style transfer result: the portrait character before and after receiving a guest's face" width="1120" height="740" loading="lazy">
+      <div class="pairs">
+        <figure>
+          <div class="swap" data-kind="img">
+            <img class="now" src="img/portrait-hero-after.jpg" alt="Atlantis character with a different person's face" width="342" height="456">
+            <img class="was" src="img/portrait-hero-before.jpg" alt="Original Atlantis character" width="341" height="456">
+            <span class="line"></span><b class="l">Original</b><b class="r">Guest's face</b>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original character with the guest's face">
+          </div>
+          <div class="pick" role="group" aria-label="Choose a character"><button type="button" data-c="hero" aria-pressed="true">Atlantis hero</button><button type="button" data-c="sailor" aria-pressed="false">Sailor</button></div>
+          <figcaption>Drag the handle to swap the face</figcaption>
+        </figure>
+        <figure class="venue"><div class="clip"><video src="video/portrait-venue.mp4" poster="img/poster-portrait-venue.jpg" muted loop playsinline preload="none" aria-label="Filmed at the venue: a visitor walks in, then framed portraits on the wall show the face on Atlantis characters"></video><button type="button" class="pp" aria-label="Pause animation"></button></div><figcaption>Filmed at the venue, April 2026</figcaption></figure>
       </div>
     </div>
 
     <div class="act">
       <div class="txt">
-        <span class="tag">Fortune game</span>
+        <p class="where">In the fortune game</p>
         <h3>AI Fortune Styling</h3>
-        <p>Cameras capture each guest before the game begins. After the fortune is told, the guest sees how they might look from past to future, receives a themed character based on the result, and is virtually dressed in that character's costume.</p>
-        <p class="note">Screens from system testing.</p>
+        <p>Guests see how they might look from past to future, then receive a themed character based on their fortune. The system dresses them in that character's costume, on their own live photo.</p>
       </div>
-      <div class="pics phones">
-        <figure><img src="img/fortune-1.jpg" alt="Step 1: portrait capture in a mirror frame" width="406" height="720" loading="lazy"><figcaption>Portrait capture</figcaption></figure>
-        <figure><img src="img/fortune-2.jpg" alt="Step 2: the guest's face in a crystal ball, past to future" width="406" height="720" loading="lazy"><figcaption>Past-to-future self</figcaption></figure>
-        <figure><img src="img/fortune-3.jpg" alt="Step 3: a stylized fortune persona card" width="406" height="720" loading="lazy"><figcaption>Fortune persona</figcaption></figure>
-        <figure><img src="img/fortune-4.jpg" alt="Step 4: the guest's real photo dressed in a costume" width="406" height="720" loading="lazy"><figcaption>Costume result</figcaption></figure>
+      <div class="trio">
+        <figure><div class="clip"><video src="video/fortune-orb.mp4" poster="img/poster-orb.jpg" muted loop playsinline preload="none" aria-label="A face inside a crystal ball slowly grows older"></video><button type="button" class="pp" aria-label="Pause animation"></button></div><figcaption>Past-to-future self</figcaption></figure>
+        <figure><img src="img/fortune-persona.jpg" alt="A character card showing a Roman officer" width="406" height="720" loading="lazy"><figcaption>Fortune character</figcaption></figure>
+        <figure><img src="img/fortune-venue.jpg" alt="A display set in a rock wall shows a person in glasses wearing a white Greek-style tunic" width="677" height="903" loading="lazy"><figcaption>Costume result</figcaption></figure>
       </div>
-    </div>
-
-    <div class="bridge">
-      <div><b>New style, same system.</b> Adding a new style needs only new training images, with no change to the system.</div>
-      <div><b>Ready for the rush.</b> At peak hours extra work shifts to the cloud, so parks do not have to buy hardware for their busiest day.</div>
     </div>
   </div>
 </section>
 
-<section class="band violet" id="day-night">
+<section class="band violet" id="parks">
   <div class="wrap">
     <h2>Entertainment by day, operations by night</h2>
-    <p class="lead" style="color:#efe9fb">The same cameras and computers also serve the park's operations, at no additional build-out cost.</p>
+    <p class="lead">For parks, one set of cameras and computers runs five services instead of a separate system for each. The same setup that entertains guests also helps run the park.</p>
     <div class="dn">
       <article>
-        <div class="shot"><img src="img/crowd-cam.jpg" alt="Entrance camera counting guests walking into the park" width="1178" height="606" loading="lazy"><img class="mini" src="img/crowd-ui.jpg" alt="Crowd counting dashboard showing the cumulative count" width="1000" height="621" loading="lazy"></div>
-        <div class="body"><h3>Smart Crowd Management</h3><p>At the park entrance, the system counts arriving guests in real time and sends the numbers to the back office and to staff devices. Managers see entry trends instantly, which helps with group admission, peak-hour routing and staff allocation.</p></div>
+        <div class="shot"><div class="clip"><video src="video/crowd-count.mp4" poster="img/poster-crowd.jpg" muted loop playsinline preload="none" aria-label="Entrance camera view: the total climbs as people walk in and are tracked"></video><button type="button" class="pp" aria-label="Pause animation"></button></div><p class="cap">Entrance camera, January 2026. People blurred for privacy.</p></div>
+        <div class="body"><h3>Smart Crowd Management</h3><p>Counts arriving guests in real time and sends the numbers to the back office and staff devices. Managers see entry trends instantly, which helps with group admission, peak-hour routing and staffing.</p></div>
       </article>
       <article>
-        <div class="shot"><img src="img/patrol.jpg" alt="Perimeter patrol console flagging a person at a gate" width="1280" height="634" loading="lazy"></div>
-        <div class="body"><h3>Smart Perimeter Patrol</h3><p>Park staff are kept on an allowlist. When anyone else appears on camera, the system raises an alert that fits the situation. Managers review events live, adjust the list and export the history, easing the burden of manual patrols.</p>
-          <div class="chips"><span>Intrusion Detection</span><span>Suspicious Individual</span><span>Loitering Alert</span></div></div>
+        <div class="shot"><div class="clip"><video src="video/patrol.mp4" poster="img/poster-patrol.jpg" muted loop playsinline preload="none" aria-label="Security console: a box follows a person near the closed gates while alerts are added to the list"></video><button type="button" class="pp" aria-label="Pause animation"></button></div><p class="cap">Security console, January 2026</p></div>
+        <div class="body"><h3>Smart Perimeter Patrol</h3><p>When someone not on the staff list appears on camera, the system alerts managers to an intrusion, a suspicious individual or loitering. They can review events live, easing the burden of manual patrols.</p></div>
       </article>
+    </div>
+    <div class="gains">
+      <div><h3>One investment, shared</h3><p>All five services share one set of hardware and software, at no additional build-out cost.</p></div>
+      <div><h3>New style, same system</h3><p>Adding a new style needs only new training images, with no change to the system.</p></div>
+      <div><h3>Ready for the rush</h3><p>At peak hours extra work shifts to the cloud, so parks do not have to buy hardware for their busiest day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <h2>In service since August 2025</h2>
+    <p class="lead">E-DA Theme Park in Kaohsiung, Taiwan, has run CAPE3D since August 1, 2025. It is a lasting attraction, not a one-off demo.</p>
+    <div class="res">
+      <div class="sat">
+        <div class="num">81.4%</div>
+        <p>of surveyed guests were satisfied or very satisfied</p>
+        <div class="sbar" role="img" aria-label="Very satisfied 47.1 percent, satisfied 34.3 percent, neutral or dissatisfied 18.6 percent"><i style="width:47.1%;background:#e2f43a"></i><i style="width:34.3%;background:#a98bff"></i><i style="width:18.6%;background:#6b5f82"></i></div>
+        <div class="key"><span><em style="background:#e2f43a"></em>Very satisfied 47.1%</span><span><em style="background:#a98bff"></em>Satisfied 34.3%</span><span><em style="background:#6b5f82"></em>Neutral or dissatisfied 18.6%</span></div>
+      </div>
+      <div class="facts">
+        <div><h3>Growing participation</h3><p>Total participation across the three attractions rose from about 2,500 visitors in month 1 to about 3,500 in month 5.</p></div>
+        <div><h3>Surveyed on site</h3><p>Staff collected guests' impressions after each experience, across all three attractions.</p></div>
+        <div><h3>Five services in one park</h3><p>Three guest experiences, entrance counting and perimeter patrol.</p></div>
+      </div>
+    </div>
+    <div class="press">
+      <h3>In the news</h3>
+      <ul>
+        <li><a href="https://www.ettoday.net/news/20250921/3037255.htm" target="_blank" rel="noopener"><b>ETtoday</b><span>E-DA teams up with III to bring AI face swapping to its haunted ship, so every guest can become the star of a ghost story.</span><small>Sep 21, 2025</small></a></li>
+        <li><a href="https://newstaiwan.net/?p=360670" target="_blank" rel="noopener"><b>Taiwan Hao Bao</b><span>With the III team, the attraction swaps guests' faces with ghost characters on a large LED screen in real time.</span><small>Sep 19, 2025</small></a></li>
+        <li><a href="https://www.nownews.com/news/6746467" target="_blank" rel="noopener"><b>NOWnews</b><span>A guide to Halloween events across Taiwan features the AI face-swapping upgrade at E-DA.</span><small>Oct 25, 2025</small></a></li>
+      </ul>
+      <p class="note">Articles are in Chinese. Summaries are ours.</p>
     </div>
   </div>
 </section>
@@ -290,106 +459,126 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <h2>Three modules that share how sure they are</h2>
     <p class="lead">Most pipelines pass along only results. CAPE3D also passes along how reliable each part of the face is, so later steps know which regions were clearly seen and which were filled in, and adjust their work to match.</p>
     <div class="flow">
-      <div class="mod"><div class="k">A</div><h3>Sense and recognize</h3><ul>
-        <li>Multi-camera capture with low-light enhancement that switches settings by brightness</li>
-        <li>Face detection (RetinaFace); super-resolution (Real-ESRGAN) runs only when confidence is low</li>
-        <li>Cross-camera re-identification gives each guest one identity tag</li>
-        <li>Each frame scored on detection confidence, sharpness and viewpoint</li></ul></div>
+      <div class="mod"><h3>Sense and recognize</h3><p>Several cameras capture each guest. The system brightens dark images, finds faces, matches them across cameras and scores the quality of every frame.</p></div>
       <div class="arrow"><svg viewBox="0 0 72 22" aria-hidden="true"><path d="M2 11h62M56 3l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Quality score</span></div>
-      <div class="mod"><div class="k">B</div><h3>Rebuild and stylize</h3><ul>
-        <li>Colors matched across cameras; missing viewpoints generated</li>
-        <li>Point cloud (SfM and MVS) weighted by frame quality, then mesh and texture</li>
-        <li>Venue style applied with LoRA, held back around the eyes and mouth</li></ul>
-        <div class="cloud">Busy hour? When the GPU queue passes a set threshold, extra work goes to cloud nodes.</div></div>
+      <div class="mod"><h3>Rebuild and stylize</h3><p>It turns the best frames into a 3D face, fills in angles no camera saw, and applies the venue's style, held back around the eyes and mouth.</p></div>
       <div class="arrow"><svg viewBox="0 0 72 22" aria-hidden="true"><path d="M2 11h62M56 3l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reliability map</span></div>
-      <div class="mod"><div class="k">C</div><h3>Fit and present</h3><ul>
-        <li>Loads the target: a screen character, a prop or a figure in a video</li>
-        <li>Three-stage fit: scale, reliability-weighted rigid alignment, local deformation</li>
-        <li>Renders the scene and streams it to the venue display</li></ul></div>
+      <div class="mod"><h3>Fit and present</h3><p>It fits the 3D face onto a character, prop or figure in a video, anchoring the clearest regions first, then streams the scene to the venue display.</p></div>
     </div>
 
     <div class="time">
-      <div><h3>3.331 seconds, end to end</h3><p class="lead" style="font-size:16.5px">Average time per stage across 100 visitor samples, tested continuously at the venue. Each stage performs within real-time ranges reported in recent research.</p></div>
-      <div id="trows"></div>
+      <div class="tl"><h3>Average processing time, from capture to display</h3><span class="num">3.331 s</span></div>
+      <div class="bar" aria-hidden="true"><i style="width:6.03%;background:#2f8fd0"></i><i style="width:62.53%;background:#5a2ca8"></i><i style="width:27.38%;background:#a98bff"></i><i style="width:4.05%;background:#e0559a"></i></div>
+      <div class="legs">
+        <div><em style="background:#2f8fd0"></em>Capture and clean up<strong>0.201 s</strong></div>
+        <div><em style="background:#5a2ca8"></em>Build 3D face<strong>2.083 s</strong></div>
+        <div><em style="background:#a98bff"></em>Texture and style<strong>0.912 s</strong></div>
+        <div><em style="background:#e0559a"></em>Fit and send to screen<strong>0.135 s</strong></div>
+      </div>
+      <p class="cap">Average of 100 visitor samples, tested continuously at the venue. Per-stage times are comparable to real-time ranges reported in the research literature.</p>
     </div>
-  </div>
-</section>
 
-<section class="band paper" id="compare" style="padding-top:0">
-  <div class="wrap">
-    <h2>How CAPE3D compares</h2>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Metric</th><th>Traditional closed entertainment system</th><th>General-purpose AI platform (cloud 3D, face recognition)</th><th class="us">CAPE3D</th></tr></thead>
-        <tbody id="cmp"></tbody>
+    <details>
+      <summary>Technical details</summary>
+      <div class="spec">
+        <div><h4>Sense and recognize</h4><ul><li>Low-light enhancement that switches settings by brightness</li><li>Face detection with RetinaFace; Real-ESRGAN super-resolution runs only when confidence is low</li><li>Cross-camera re-identification gives each guest one identity tag</li><li>Frames scored on detection confidence, sharpness and viewpoint</li></ul></div>
+        <div><h4>Rebuild and stylize</h4><ul><li>Colors matched across cameras; missing viewpoints generated</li><li>Point cloud (SfM and MVS) weighted by frame quality, then mesh and texture</li><li>Venue style applied with LoRA</li><li>When the GPU queue passes a set threshold, extra work goes to cloud nodes</li></ul></div>
+        <div><h4>Fit and present</h4><ul><li>Three-stage fit: scale, reliability-weighted rigid alignment, local deformation</li><li>Remote rendering, streamed to the venue display</li></ul></div>
+      </div>
+    </details>
+
+    <div class="cmp">
+      <h2>How CAPE3D compares</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Traditional closed entertainment system</th><th>General-purpose AI platform</th><th class="us">CAPE3D</th></tr></thead>
+        <tbody>
+          <tr><th>Lighting</th><td data-l="Traditional system">Low<small>standard lighting only</small></td><td data-l="General-purpose AI">Medium<small>accuracy drops sharply in low light</small></td><td class="us" data-l="CAPE3D">High<small>near-total darkness to dim conditions</small></td></tr>
+          <tr><th>Reuse across attractions</th><td data-l="Traditional system">None<small>one system per venue</small></td><td data-l="General-purpose AI">Partial<small>needs customization for each venue</small></td><td class="us" data-l="CAPE3D">Yes<small>three modules recombine like building blocks</small></td></tr>
+          <tr><th>Peak-hour computing</th><td data-l="Traditional system">None<small>fixed hardware is the bottleneck</small></td><td data-l="General-purpose AI">Partial<small>scales in the cloud, but with high transmission latency</small></td><td class="us" data-l="CAPE3D">Yes<small>on-site first, overflow to the cloud</small></td></tr>
+          <tr><th>New content</th><td data-l="Traditional system">None<small>fixed visual effects</small></td><td data-l="General-purpose AI">Partial<small>style transfer in post-processing</small></td><td class="us" data-l="CAPE3D">High<small>generates varied stylized content</small></td></tr>
+          <tr><th>Day and night use</th><td data-l="Traditional system">None<small>requires separate development</small></td><td data-l="General-purpose AI">None<small>requires separate development</small></td><td class="us" data-l="CAPE3D">Yes<small>entertainment by day, security patrol by night</small></td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="band" id="results">
+<section class="band violet" id="next">
   <div class="wrap">
-    <h2>In daily service at E-DA Theme Park since August 2025</h2>
-    <p class="lead" style="color:#e9e3f6">E-DA Theme Park in Kaohsiung, Taiwan, has run CAPE3D since August 1, 2025, showing it is a lasting attraction, not a one-off demo.</p>
-    <div class="res">
-      <div><div class="big">2,500 → 3,500</div><p style="margin-top:10px">Participation across the three attractions grew from about 2,500 visitors in the first month to about 3,500 in the fifth.</p></div>
-      <div><div class="big">81.4%</div><div class="sat" id="sat"></div><div class="key" id="satkey"></div><p class="note" style="margin-top:10px">On-site survey across the three attractions since launch.</p></div>
-      <div><h3>In the news</h3><ul class="news" id="news"></ul></div>
+    <h2>What comes next</h2>
+    <p class="lead">The goal: more parks and entertainment venues turning one investment into many attractions.</p>
+    <div class="next">
+      <div><h3>Lighter hardware</h3><p>Cutting the computing power each venue needs.</p></div>
+      <div><h3>Many guests at once</h3><p>Letting several guests share one 3D experience at the same time.</p></div>
+      <div><h3>Harder faces</h3><p>Better results when cameras are few or faces are partly hidden by masks or hat brims.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band violet" id="contact">
-  <div class="wrap">
-    <h2>What comes next</h2>
-    <div class="next">
-      <div><h3>Lighter hardware</h3><p>Pruning, mixed precision and quantization to cut the computing power each venue needs.</p></div>
-      <div><h3>Many guests at once</h3><p>Parallel processing so several guests can share one 3D experience at the same time.</p></div>
-      <div><h3>Harder faces</h3><p>Better results when cameras are few or faces are partly hidden by masks or hat brims.</p></div>
-    </div>
-    <p class="lead" style="margin-top:22px;color:#efe9fb">The goal: more parks and entertainment venues turning one investment into many attractions.</p>
-    <div class="contact">
-      <div><h3>Contact</h3><p style="margin:0">Questions about CAPE3D</p></div>
-      <a class="mail" href="mailto:starrychen@iii.org.tw">starrychen@iii.org.tw</a>
+<section class="band deep" id="about">
+  <div class="wrap about">
+    <div>
+      <blockquote>To us, innovation is not a lab demo. It is technology that solves a real problem and keeps creating value long after launch.</blockquote>
+      <p class="who">CAPE3D is developed by the <a href="https://www.iii.org.tw/en" target="_blank" rel="noopener">Institute for Information Industry (III)</a> in Taiwan. At III, our job is to turn research into technology that industry can actually use.</p>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span><strong style="color:#fff">CAPE3D</strong>: Context-Adaptive Pipeline for End-to-End 3D Content Generation. Developed by the Institute for Information Industry (III), Taiwan.</span>
-    <span>Pronounced "Cape Three-D"</span>
+    <span>CAPE3D: Context-Adaptive Pipeline for End-to-End 3D Content Generation</span>
+    <a href="mailto:starrychen@iii.org.tw">starrychen@iii.org.tw</a>
   </div>
 </footer>
 
 <script>
-{
-  const stages=[["Capture and clean up",0.201,"#6ec9ff"],["Build 3D face",2.083,"#a98bff"],["Texture and style",0.912,"#e2f43a"],["Fit and send to screen",0.135,"#ff7ab8"]];
-  const total=stages.reduce((s,x)=>s+x[1],0);
-  document.getElementById("bar").innerHTML=stages.map(s=>`<i style="width:${s[1]/total*100}%;background:${s[2]}"></i>`).join("");
-  document.getElementById("legs").innerHTML=stages.map(s=>`<div><em style="background:${s[2]}"></em>${s[0]}<strong>${s[1].toFixed(3)} s</strong></div>`).join("");
-  const max=Math.max(...stages.map(s=>s[1]));
-  document.getElementById("trows").innerHTML=stages.map(s=>`<div class="trow"><span>${s[0]}</span><div><div class="t" style="width:${s[1]/max*100}%"></div></div><span class="v">${s[1].toFixed(3)} s</span></div>`).join("")+`<div class="trow sum"><span>Total</span><div><div class="t" style="width:100%;opacity:.0"></div></div><span class="v">${total.toFixed(3)} s</span></div>`;
+document.querySelector("#player button").addEventListener("click",()=>{
+  const f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/ZLmED5ZIXYU?autoplay=1&rel=0&playsinline=1";
+  f.title="CAPE3D video";
+  f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.referrerPolicy="strict-origin-when-cross-origin";
+  f.allowFullscreen=true;
+  document.getElementById("player").replaceChildren(f);
+});
 
-  const rows=[
-    ["Lighting adaptability",["Low","standard lighting only"],["Medium","accuracy drops sharply in low light"],["High","near-total darkness to dim conditions"]],
-    ["Cross-scenario reuse",["None","one system per venue"],["Partial","general-purpose but needs per-venue customization"],["Yes","three modules recombine like building blocks"]],
-    ["Compute dispatch",["None","fixed hardware; peak load is the bottleneck"],["Partial","cloud-elastic but high transmission latency"],["Yes","edge watches GPU load and sends overflow to the cloud"]],
-    ["Content scalability",["None","fixed visual effects"],["Partial","post-processing style transfer"],["High","generates varied stylized content"]],
-    ["Day and night operation",["None","requires separate development"],["None","requires separate development"],["Yes","same hardware: entertainment by day, allowlist security patrol by night"]]
-  ];
-  const cell=(c,us)=>`<td${us?' class="us"':''}>${c[0]}<small>${c[1]}</small></td>`;
-  document.getElementById("cmp").innerHTML=rows.map(r=>`<tr><th>${r[0]}</th>${cell(r[1])}${cell(r[2])}${cell(r[3],1)}</tr>`).join("");
-  const heads=[...document.querySelectorAll(".stack thead th")].map(h=>h.textContent);
-  document.querySelectorAll(".stack tbody tr").forEach(tr=>[...tr.children].forEach((c,i)=>{if(c.tagName==="TD")c.dataset.l=heads[i]}));
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const sat=[["Very satisfied",47.1,"#e2f43a"],["Satisfied",34.3,"#a98bff"],["Neutral or less",18.6,"#5d5370"]];
-  document.getElementById("sat").innerHTML=sat.map(s=>`<i style="width:${s[1]}%;background:${s[2]}" title="${s[0]} ${s[1]}%"></i>`).join("");
-  document.getElementById("satkey").innerHTML=sat.map(s=>`<span><em style="background:${s[2]}"></em>${s[0]} ${s[1]}%</span>`).join("");
+/* looping clips: play only on screen, with a pause button */
+const setUpLoop=(video,btn,box)=>{
+  let held=calm;
+  const show=()=>{btn.classList.toggle("off",video.paused);btn.setAttribute("aria-label",video.paused?"Play animation":"Pause animation")};
+  video.addEventListener("play",show);video.addEventListener("pause",show);
+  btn.addEventListener("click",()=>{if(video.paused){held=false;video.play()}else{held=true;video.pause()}});
+  new IntersectionObserver(es=>{const on=es.at(-1).isIntersecting;if(on&&!held)video.play().catch(show);else video.pause()},{threshold:.25}).observe(box);
+  show();
+};
+document.querySelectorAll(".clip").forEach(c=>setUpLoop(c.querySelector("video"),c.querySelector(".pp"),c));
 
-  const news=[["Taiwan News","newstaiwan.net","https://newstaiwan.net/?p=360670"],["ETtoday","Sep 21, 2025","https://www.ettoday.net/news/20250921/3037255.htm"],["NOWnews","nownews.com","https://www.nownews.com/news/6284147"],["Anue","cnyes.com","https://news.cnyes.com/news/id/6327482"],["Taiwan News","newstaiwan.net","https://newstaiwan.net/?p=395974"]];
-  document.getElementById("news").innerHTML=news.map(n=>`<li><a href="${n[2]}" target="_blank" rel="noopener">${n[0]}<small>${n[1]}</small></a></li>`).join("");
-}
+/* draggable comparisons */
+document.querySelectorAll(".swap").forEach(s=>{
+  const range=s.querySelector("input"),l=s.querySelector(".l"),rr=s.querySelector(".r");
+  const btns=[...s.parentElement.querySelectorAll(".pick button")];
+  let x=50,row=1,draw=()=>{};
+  range.addEventListener("input",()=>{x=+range.value;s.style.setProperty("--x",x+"%");l.hidden=x<24;rr.hidden=x>72;draw()});
+  const press=b=>btns.forEach(o=>o.setAttribute("aria-pressed",o===b));
+  if(s.dataset.kind==="img"){
+    btns.forEach(b=>b.addEventListener("click",()=>{press(b);
+      s.querySelector(".was").src="img/portrait-"+b.dataset.c+"-before.jpg";
+      s.querySelector(".now").src="img/portrait-"+b.dataset.c+"-after.jpg"}));
+    return;
+  }
+  /* one file holds both takes, stacked, so the two sides stay in step */
+  const v=s.querySelector("video"),c=s.querySelector("canvas"),g=c.getContext("2d"),W=960,H=544;
+  draw=()=>{if(v.readyState<2)return;const cut=Math.round(W*x/100);
+    g.drawImage(v,0,H*row,W,H,0,0,W,H);
+    if(cut)g.drawImage(v,0,0,cut,H,0,0,cut,H)};
+  const tick=()=>{draw();if(!v.paused)requestAnimationFrame(tick)};
+  v.addEventListener("play",tick);v.addEventListener("loadeddata",draw);v.addEventListener("seeked",draw);
+  btns.forEach(b=>b.addEventListener("click",()=>{press(b);row=+b.dataset.row;draw()}));
+  setUpLoop(v,s.querySelector(".pp"),s);
+});
 </script>
 </body>
 </html>
